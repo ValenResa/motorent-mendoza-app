@@ -1,0 +1,460 @@
+{
+  "project": {
+    "name": "MotoRent",
+    "version": "2.0.0",
+    "description": "App Mobile de Alquiler de Scooters Eléctricos - Reserva en menos de 60 segundos",
+    "tagline": "Libertad Eléctrica, Sin Licencia, Sin Límites"
+  },
+
+  "informationArchitecture": {
+    "siteMap": {
+      "pages": [
+        {
+          "id": "home",
+          "name": "Mapa Interactivo",
+          "path": "/",
+          "components": [
+            "InteractiveMap",
+            "StationMarkers",
+            "BottomSheet",
+            "ScooterDetail",
+            "MobileNavigation"
+          ],
+          "description": "Pantalla principal con mapa interactivo que muestra estaciones de retorno y scooters disponibles"
+        },
+        {
+          "id": "scooter-detail",
+          "name": "Detalle de Scooter",
+          "path": "/scooter/:scooterId",
+          "components": [
+            "ScooterInfo",
+            "BatteryStatus",
+            "PricingDetails",
+            "ReserveButton"
+          ],
+          "description": "Vista detallada de un scooter eléctrico específico"
+        },
+        {
+          "id": "reservation",
+          "name": "Reserva Rápida",
+          "path": "/reservar/:scooterId",
+          "components": [
+            "ReservationForm",
+            "DateTimePicker",
+            "UserInfoForm",
+            "PriceSummary",
+            "PaymentSection"
+          ],
+          "description": "Formulario de reserva simplificado sin requisitos de licencia"
+        },
+        {
+          "id": "dashboard",
+          "name": "Mis Reservas",
+          "path": "/mi-cuenta",
+          "components": [
+            "UserProfileCard",
+            "ActiveReservationsList",
+            "ReservationHistory",
+            "SettingsPanel"
+          ],
+          "description": "Panel para ver reservas activas e historial de viajes"
+        },
+        {
+          "id": "auth",
+          "name": "Autenticación",
+          "path": "/login",
+          "components": [
+            "LoginForm",
+            "RegisterForm",
+            "SocialLogin"
+          ],
+          "description": "Inicio de sesión y registro de usuarios"
+        }
+      ]
+    },
+    "userFlows": {
+      "reservation": [
+        "home (mapa) -> seleccionar scooter",
+        "scooter_detail -> reservar",
+        "reservation -> completar datos",
+        "payment -> confirmación",
+        "confirmation -> dashboard"
+      ],
+      "management": [
+        "dashboard -> reserva_activa",
+        "active_reservation -> ver_detalles",
+        "reservation_detail -> finalizar_reserva"
+      ]
+    }
+  },
+
+  "userPersonas": [
+    {
+      "id": "persona_1",
+      "name": "Carlos El Turista Aventurero",
+      "age": 28,
+      "occupation": "Desarrollador Web Freelance",
+      "location": "Buenos Aires, Argentina (visitando Medellín, Colombia)",
+      "bio": "Carlos viaja frecuentemente por Latinoamérica trabajando remotamente. Le gusta explorar ciudades de forma auténtica. Ahora puede usar scooters eléctricos sin necesidad de licencia.",
+      "goals": [
+        "Moverse rápidamente por la ciudad sin depender de Uber/taxis",
+        "Explorar lugares fuera del circuito turístico tradicional",
+        "Reservar un scooter de forma rápida desde su smartphone",
+        "Pagar de forma segura con tarjeta internacional"
+      ],
+      "painPoints": [
+        "No quiere lidiar con papeleo excesivo de agencias tradicionales",
+        "Le preocupa no conocer las reglas de tránsito locales",
+        "Necesita flexibilidad para cambiar planes",
+        "Quiere evitar esperas largas en oficinas de renta"
+      ],
+      "techSavviness": "Alto - usa apps diariamente",
+      "preferredVehicleType": "Scooter Eléctrico (fácil de manejar, sin licencia)",
+      "bookingBehavior": "Reserva última hora, valora la inmediatez",
+      "quote": "Solo quiero llegar, desbloquear mi scooter y salir a explorar. Sin filas, sin papeleos, sin licencia."
+    },
+    {
+      "id": "persona_2",
+      "name": "María La Profesional Urbana",
+      "age": 34,
+      "occupation": "Gerente de Marketing Digital",
+      "location": "Ciudad de México, México",
+      "bio": "María vive en una gran ciudad con tráfico pesado. Usa scooters eléctricos para moverse entre reuniones sin preocuparse por el estacionamiento o la licencia.",
+      "goals": [
+        "Evitar el tráfico en días con agenda apretada",
+        "Tener una opción de movilidad confiable y ecológica",
+        "Reservar con anticipación para planificar su semana",
+        "Acceder a scooters eléctricos bien mantenidos"
+      ],
+      "painPoints": [
+        "No quiere comprar y mantener un vehículo propio",
+        "Le preocupa la seguridad en la ciudad",
+        "Valora la conciencia ambiental de los vehículos eléctricos",
+        "Quiere transparencia total en precios sin cargos ocultos"
+      ],
+      "techSavviness": "Medio-Alto - usa apps de movilidad regularmente",
+      "preferredVehicleType": "Scooter Eléctrico (por ecología y practicidad)",
+      "bookingBehavior": "Planifica con anticipación, compara opciones",
+      "quote": "Necesito saber exactamente cuánto voy a pagar y que el scooter esté impecable. No tengo tiempo para sorpresas."
+    },
+    {
+      "id": "persona_3",
+      "name": "Roberto El Viajero Consciente",
+      "age": 42,
+      "occupation": "Fotógrafo de Naturaleza",
+      "location": "Santiago, Chile (viajando por la ciudad)",
+      "bio": "Roberto es un viajero consciente del medio ambiente. Los scooters eléctricos le permiten moverse de forma ecológica sin necesidad de trámites complicados.",
+      "goals": [
+        "Moverse de forma ecológica y silenciosa",
+        "Tener equipamiento de seguridad incluido (casco)",
+        "Obtener recomendaciones de rutas locales",
+        "Soporte en caso de emergencias"
+      ],
+      "painPoints": [
+        "Le preocupa el impacto ambiental del transporte",
+        "Necesita autonomía suficiente para trayectos urbanos",
+        "Quiere seguros claros que cubran daños menores",
+        "Necesita flexibilidad para extender reservas"
+      ],
+      "techSavviness": "Medio - prefiere interacción humana pero usa apps cuando es necesario",
+      "preferredVehicleType": "Scooter Eléctrico (silencioso y ecológico)",
+      "bookingBehavior": "Investiga mucho antes de reservar, lee reseñas",
+      "quote": "Una buena experiencia de movilidad puede hacer o deshacer un viaje. Necesito simplicidad y confiabilidad."
+    }
+  ],
+
+  "businessRules": {
+    "pricing": {
+      "currency": "USD",
+      "basePrices": {
+        "electric_scooter": {
+          "dailyRate": 35,
+          "weeklyRate": 210,
+          "monthlyRate": 700,
+          "description": "Scooter eléctrico, autonomía 80-120km, sin requisito de licencia"
+        },
+        "electric_scooter_premium": {
+          "dailyRate": 45,
+          "weeklyRate": 280,
+          "monthlyRate": 950,
+          "description": "Scooter eléctrico premium, autonomía 120-150km, mayor velocidad"
+        }
+      },
+      "discounts": {
+        "weekly": {
+          "percentage": 10,
+          "minDays": 7,
+          "description": "10% de descuento por reserva semanal"
+        },
+        "monthly": {
+          "percentage": 20,
+          "minDays": 30,
+          "description": "20% de descuento por reserva mensual"
+        },
+        "earlyBird": {
+          "percentage": 5,
+          "minDaysBefore": 7,
+          "description": "5% de descuento reservando con 7+ días de anticipación"
+        }
+      },
+      "taxes": {
+        "IVA": {
+          "percentage": 16,
+          "description": "Impuesto al Valor Agregado (varía por país)"
+        },
+        "touristTax": {
+          "percentage": 3,
+          "description": "Tasa turística municipal",
+          "applicableTo": ["turistas"]
+        }
+      },
+      "additionalFees": {
+        "delivery": {
+          "baseFee": 10,
+          "perKm": 0.3,
+          "description": "Entrega de scooter en ubicación del cliente"
+        },
+        "helmet": {
+          "dailyFee": 2,
+          "description": "Casco premium (básico incluido gratis)"
+        },
+        "insurance_premium": {
+          "dailyFee": 8,
+          "description": "Seguro premium con cobertura ampliada"
+        },
+        "battery_boost": {
+          "dailyFee": 5,
+          "description": "Batería extra para mayor autonomía"
+        }
+      }
+    },
+    "deposits": {
+      "securityDeposit": {
+        "electric_scooter": 150,
+        "electric_scooter_premium": 200,
+        "description": "Depósito de seguridad retenido en tarjeta de crédito",
+        "releaseTime": "5-7 días hábiles después de devolución",
+        "paymentMethods": ["credit_card_hold", "debit_card_authorization"]
+      },
+      "deductible": {
+        "basic": 300,
+        "premium": 100,
+        "description": "Franquicia en caso de daño (se reduce con seguro premium)"
+      }
+    },
+    "licenseRequirements": {
+      "minimumAge": 16,
+      "licenseRequired": false,
+      "description": "NO se requiere licencia de conducir para scooters eléctricos. Solo documento de identidad.",
+      "requiredDocuments": [
+        "Documento de identidad o pasaporte",
+        "Tarjeta de crédito a nombre del conductor"
+      ],
+      "documentVerification": {
+        "requiredDocuments": [
+          "Documento de identidad o pasaporte (frente y dorso)",
+          "Tarjeta de crédito"
+        ],
+        "verificationMethod": "upload_photo",
+        "verificationTime": "Automática en menos de 2 minutos (IA + validación manual si es necesario)",
+        "rejectedDocumentPolicy": "El usuario puede re-subir documentos. Máximo 3 intentos antes de requerir verificación manual."
+      }
+    },
+    "reservationRules": {
+      "minimumRental": {
+        "hours": 2,
+        "description": "Reserva mínima de 2 horas"
+      },
+      "maximumRental": {
+        "days": 90,
+        "description": "Reserva máxima de 90 días"
+      },
+      "cancellationPolicy": {
+        "fullRefund": {
+          "hoursBefore": 24,
+          "refundPercentage": 100,
+          "description": "Cancelación gratuita hasta 24 horas antes"
+        },
+        "partialRefund": {
+          "hoursBefore": 12,
+          "refundPercentage": 50,
+          "description": "50% de reembolso entre 12-24 horas antes"
+        },
+        "noRefund": {
+          "hoursBefore": 0,
+          "refundPercentage": 0,
+          "description": "Sin reembolso menos de 12 horas antes"
+        }
+      },
+      "extensionPolicy": {
+        "allowed": true,
+        "noticeRequired": "4 horas antes del fin de reserva",
+        "priceAdjustment": "Se cobra diferencia según tarifa vigente",
+        "maxExtension": "Hasta 7 días adicionales por extensión"
+      },
+      "lateReturnPolicy": {
+        "gracePeriod": "30 minutos",
+        "hourlyFee": 5,
+        "dailyFeeAfter": "Tarifa de un día completo después de 2 horas de retraso",
+        "notificationRequired": true
+      }
+    },
+    "insuranceCoverage": {
+      "basic": {
+        "included": true,
+        "coverage": [
+          "Responsabilidad civil ante terceros",
+          "Daños al scooter hasta $300 de franquicia",
+          "Asistencia en carretera básica"
+        ],
+        "exclusions": [
+          "Daños por conducción bajo efectos del alcohol/drogas",
+          "Daños por conducción temeraria",
+          "Robo por negligencia del conductor"
+        ]
+      },
+      "premium": {
+        "included": false,
+        "dailyCost": 8,
+        "coverage": [
+          "Todo lo incluido en básico",
+          "Franquicia reducida a $100",
+          "Cobertura de robo total",
+          "Asistencia en carretera 24/7",
+          "Vehículo de reemplazo"
+        ]
+      }
+    }
+  },
+
+  "userFlowDiagram": {
+    "title": "Proceso de Alquiler - MotoRent Scooters Eléctricos",
+    "description": "Diagrama de flujo del proceso de reserva de scooters eléctricos sin licencia",
+    "mermaid": "flowchart TD\n    A[Inicio: Mapa Interactivo] --> B[Usuario ve scooters disponibles en el mapa]\n    B --> C[Selecciona un scooter]\n    C --> D[Ver detalle del scooter en Bottom Sheet]\n    D --> E{¿Usuario satisfecho?}\n    E -->|No| B\n    E -->|Sí| F[Click en Reservar]\n    \n    F --> G[Ir a Checkout]\n    G --> H[Confirmar fechas y horas]\n    H --> I[Completar datos del usuario]\n    \n    I --> J[Subir foto de documento de identidad]\n    J --> K[Seleccionar seguros adicionales]\n    K --> L[Sistema calcula precio total]\n    \n    L --> M[Mostrar resumen:\n    - Tarifa base\n    - Descuentos aplicados\n    - Seguros y extras\n    - Impuestos\n    - Depósito de seguridad\n    - TOTAL]\n    \n    M --> N{¿Usuario acepta términos?}\n    N -->|No| O[Cancelar reserva]\n    O --> B\n    \n    N -->|Sí| P[Ingresar datos de pago]\n    P --> Q[Procesar pago y retener depósito]\n    \n    Q --> R{¿Pago aprobado?}\n    R -->|No| S[Mostrar error de pago]\n    S --> T[Ofrecer método de pago alternativo]\n    T --> P\n    \n    R -->|Sí| U[Generar confirmación de reserva]\n    U --> V[Enviar email de confirmación]\n    V --> W[Mostrar instrucciones de recogida]\n    \n    W --> X[Reserva completada]\n    X --> Y[Redirigir a Dashboard]\n    \n    Y --> Z[Usuario puede:\n    - Ver detalles de reserva\n    - Contactar soporte\n    - Modificar reserva\n    - Cancelar si aplica]\n    \n    subgraph \"Fase de Búsqueda\"\n        A\n        B\n        C\n        D\n    end\n    \n    subgraph \"Fase de Reserva\"\n        F\n        G\n        H\n        I\n        J\n        K\n        L\n        M\n    end\n    \n    subgraph \"Fase de Pago\"\n        P\n        Q\n        R\n        S\n        T\n    end\n    \n    subgraph \"Fase de Confirmación\"\n        U\n        V\n        W\n        X\n        Y\n        Z\n    end\n    \n    style A fill:#1a1a2e,color:#fff\n    style U fill:#00c853,color:#fff\n    style X fill:#00c853,color:#fff\n    style S fill:#ff5252,color:#fff"
+  },
+
+  "dataModels": {
+    "scooter": {
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "type", "type": "enum", "values": ["electric_scooter", "electric_scooter_premium"], "required": true },
+        { "name": "brand", "type": "string", "required": true },
+        { "name": "model", "type": "string", "required": true },
+        { "name": "year", "type": "number", "required": true },
+        { "name": "autonomy", "type": "number", "description": "km de autonomía" },
+        { "name": "maxSpeed", "type": "number", "description": "km/h velocidad máxima" },
+        { "name": "batteryLevel", "type": "number", "description": "porcentaje de batería actual" },
+        { "name": "dailyRate", "type": "number", "required": true },
+        { "name": "imageUrls", "type": "array", "items": "string" },
+        { "name": "location", "type": "object", "properties": { "stationId": "string", "stationName": "string", "lat": "number", "lng": "number", "address": "string" } },
+        { "name": "available", "type": "boolean", "default": true },
+        { "name": "features", "type": "array", "items": "string" }
+      ]
+    },
+    "station": {
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "address", "type": "string", "required": true },
+        { "name": "lat", "type": "number", "required": true },
+        { "name": "lng", "type": "number", "required": true },
+        { "name": "totalSlots", "type": "number", "required": true },
+        { "name": "availableSlots", "type": "number", "required": true },
+        { "name": "chargingPoints", "type": "number", "required": true },
+        { "name": "imageUrl", "type": "string" }
+      ]
+    },
+    "reservation": {
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "userId", "type": "string", "required": true },
+        { "name": "scooterId", "type": "string", "required": true },
+        { "name": "pickupDateTime", "type": "datetime", "required": true },
+        { "name": "returnDateTime", "type": "datetime", "required": true },
+        { "name": "pickupStationId", "type": "string", "required": true },
+        { "name": "returnStationId", "type": "string", "required": true },
+        { "name": "status", "type": "enum", "values": ["pending", "confirmed", "active", "completed", "cancelled", "no_show"] },
+        { "name": "pricing", "type": "object", "properties": {
+          "basePrice": "number",
+          "discounts": "number",
+          "extras": "number",
+          "taxes": "number",
+          "deposit": "number",
+          "total": "number"
+        }},
+        { "name": "insurance", "type": "enum", "values": ["basic", "premium"] },
+        { "name": "extras", "type": "array", "items": "string" },
+        { "name": "createdAt", "type": "datetime" },
+        { "name": "confirmationCode", "type": "string" }
+      ]
+    },
+    "user": {
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "email", "type": "string", "required": true },
+        { "name": "firstName", "type": "string", "required": true },
+        { "name": "lastName", "type": "string", "required": true },
+        { "name": "phone", "type": "string" },
+        { "name": "dateOfBirth", "type": "date" },
+        { "name": "documents", "type": "array", "items": { "type": "object", "properties": { "type": "string", "url": "string", "verified": "boolean" } } },
+        { "name": "paymentMethods", "type": "array" },
+        { "name": "createdAt", "type": "datetime" }
+      ]
+    }
+  },
+
+  "apiEndpoints": {
+    "scooters": {
+      "list": "GET /api/scooters?station=&type=&dateFrom=&dateTo=",
+      "detail": "GET /api/scooters/:id",
+      "availability": "GET /api/scooters/:id/availability"
+    },
+    "stations": {
+      "list": "GET /api/stations?city=&lat=&lng=&radius=",
+      "detail": "GET /api/stations/:id",
+      "availability": "GET /api/stations/:id/availability"
+    },
+    "reservations": {
+      "create": "POST /api/reservations",
+      "list": "GET /api/users/:userId/reservations",
+      "detail": "GET /api/reservations/:id",
+      "cancel": "POST /api/reservations/:id/cancel",
+      "extend": "POST /api/reservations/:id/extend"
+    },
+    "users": {
+      "profile": "GET /api/users/:id",
+      "updateProfile": "PUT /api/users/:id",
+      "uploadDocument": "POST /api/users/:id/documents"
+    },
+    "payments": {
+      "process": "POST /api/payments",
+      "refund": "POST /api/payments/:id/refund"
+    }
+  },
+
+  "validationRules": {
+    "reservationForm": {
+      "pickupDate": {
+        "required": true,
+        "minDate": "today",
+        "maxDate": "+180 days"
+      },
+      "returnDate": {
+        "required": true,
+        "minDate": "pickupDate + 2 hours",
+        "maxDate": "pickupDate + 90 days"
+      },
+      "identityDocument": {
+        "required": true,
+        "acceptedFormats": ["jpg", "jpeg", "png", "pdf"],
+        "maxFileSize": "5MB"
+      },
+      "paymentCard": {
+        "required": true,
+        "acceptedTypes": ["visa", "mastercard", "amex"],
+        "mustMatchDriverName": true
+      }
+    }
+  }
+}
